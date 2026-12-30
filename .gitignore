@@ -1,0 +1,9 @@
+# Built apps go on the Releases page, not in the code
+downloads/
+node_modules/
+# never upload keys or passwords
+*.keystore
+*.jks
+*.pem
+.env*
+password.txt

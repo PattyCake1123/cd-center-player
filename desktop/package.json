@@ -1,0 +1,49 @@
+{
+  "name": "cd-center-player",
+  "productName": "CD Center Player",
+  "version": "1.2.0",
+  "description": "Turns your music downloads into a shelf of CDs.",
+  "author": "CD Center",
+  "private": true,
+  "desktopName": "cd-center-player.desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "installer": "node copy-web.js && electron-builder --win nsis --x64 --publish never && node -e \"require('fs').mkdirSync('../downloads',{recursive:true});require('fs').renameSync('dist/CD-Center-Player-Setup.exe','../downloads/CD-Center-Player-Setup.exe')\"",
+    "linux": "node build-linux.js"
+  },
+  "build": {
+    "appId": "com.cdcenter.player",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "folder.js",
+      "web/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "../web/icons/icon-512.png",
+      "target": "nsis"
+    },
+    "linux": {
+      "executableName": "cd-center-player",
+      "category": "Audio"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "CD-Center-Player-Setup.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "license": "GPL-3.0-or-later"
+}

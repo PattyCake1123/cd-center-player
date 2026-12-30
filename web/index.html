@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CD Center Player</title>
+  <meta name="description" content="Turn your music downloads into a shelf of CDs. No account, works offline.">
+  <!-- Only this folder's own code can run. "https:" lets the web version fetch a friend's shelf when you ask for it; the installed apps leave it out. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1b0e33">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CD Player">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="rail sidebar" id="sidebar" aria-label="Main"></nav>
+    <div class="main">
+      <header class="topbar">
+        <a class="brand" href="#/shelf" aria-label="Your shelf"><canvas class="logo-disc" width="40" height="40" data-size="40"></canvas><span class="brand-name">CD <em>Player</em></span></a>
+        <div class="search" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Search your shelf" autocomplete="off" aria-label="Search your shelf"></div>
+        <div class="top-actions"><button class="btn small add-btn" data-action="add" aria-label="Add music"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add music</span></button></div>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+    <footer class="player" id="player"></footer>
+  </div>
+  <audio id="audio" preload="auto" playsinline></audio>
+  <input type="file" id="files" multiple hidden accept=".zip,application/zip,audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac,image/*">
+  <div class="modal-wrap" id="modal" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="logo.js"></script>
+  <script src="cdfile.js"></script>
+  <script src="tags.js"></script>
+  <script src="share.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
